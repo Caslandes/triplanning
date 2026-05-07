@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriPlan — Projeto Anual</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --bg2: #141714;
+    --bg3: #1a1e1a;
+    --surface: #1f231f;
+    --surface2: #252a25;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8ede8;
+    --text2: #9da89d;
+    --text3: #6b756b;
+    --green: #4caf7d;
+    --green2: #2d7a51;
+    --green3: #1a4a30;
+    --amber: #e8a838;
+    --amber2: #7a5a1a;
+    --blue: #5b9cf6;
+    --blue2: #1a3a7a;
+    --red: #e05c5c;
+    --purple: #9b7fd4;
+    --teal: #4bc8a8;
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,14,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--green);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--text2); font-style: italic; font-size: 0.95rem; margin-left: 8px; }
+
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .hstat {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+  }
+  .hstat strong { display: block; font-size: 15px; color: var(--text); font-weight: 500; }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    gap: 2px;
+    padding: 1.25rem 2rem 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    padding: 8px 18px;
+    border: none;
+    background: none;
+    color: var(--text3);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-tab:hover { color: var(--text2); }
+  .nav-tab.active { color: var(--green); border-bottom-color: var(--green); font-weight: 500; }
+
+  /* MAIN */
+  .main { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* DASHBOARD */
+  .dash-hero {
+    background: linear-gradient(135deg, var(--green3) 0%, var(--bg3) 60%);
+    border: 1px solid var(--green2);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .dash-hero h1 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .dash-hero h1 em { color: var(--green); font-style: normal; }
+
+  .dash-hero p { color: var(--text2); margin-top: 6px; font-size: 14px; }
+
+  .progress-ring-wrap { text-align: center; }
+
+  .progress-ring-wrap svg { display: block; }
+
+  .ring-label { font-family: var(--font-mono); font-size: 11px; color: var(--text3); margin-top: 4px; text-align: center; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+
+  .kpi-label { font-size: 11px; color: var(--text3); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .kpi-val { font-size: 1.6rem; font-weight: 500; color: var(--text); }
+  .kpi-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .kpi-val.green { color: var(--green); }
+  .kpi-val.amber { color: var(--amber); }
+  .kpi-val.blue { color: var(--blue); }
+
+  .section-label {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .week-grid-dash {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .wday {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .wday:hover { border-color: var(--border2); background: var(--surface2); }
+  .wday.done { border-color: var(--green2); background: var(--green3); }
+  .wday.partial { border-color: var(--amber2); background: rgba(122,90,26,0.3); }
+  .wday.rest { border-color: var(--border); background: var(--bg2); opacity: 0.6; }
+  .wday.today { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+
+  .wday-name { font-size: 10px; color: var(--text3); font-family: var(--font-mono); margin-bottom: 4px; }
+  .wday-num { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .wday-tags { display: flex; flex-direction: column; gap: 2px; }
+  .wday-tag { font-size: 9px; padding: 1px 4px; border-radius: 3px; text-align: center; }
+  .tag-muscu { background: var(--blue2); color: var(--blue); }
+  .tag-tri { background: var(--green3); color: var(--green); }
+  .tag-rest { background: var(--bg3); color: var(--text3); }
+  .tag-done { background: var(--green2); color: #fff; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.5rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .card h3 { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 12px; }
+
+  .streak-bar {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+
+  .streak-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--surface2);
+  }
+
+  .streak-dot.done { background: var(--green); }
+  .streak-dot.partial { background: var(--amber); }
+  .streak-dot.miss { background: var(--red); opacity: 0.5; }
+
+  /* CALENDAR */
+  .cal-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cal-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text2);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .cal-btn:hover { background: var(--surface2); color: var(--text); }
+
+  .cal-month { font-family: var(--font-display); font-size: 1.4rem; color: var(--text); }
+
+  .cal-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .leg { display: flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  .cal-grid-head {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .cal-head-cell {
+    text-align: center;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--text3);
+    padding: 4px;
+    text-transform: uppercase;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .cal-cell {
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 70px;
+  }
+
+  .cal-cell:hover { border-color: var(--border2); background: var(--surface2); }
+  .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cal-cell.today { border-color: var(--green); }
+  .cal-cell.done { background: var(--green3); border-color: var(--green2); }
+  .cal-cell.partial { background: rgba(122,90,26,0.25); border-color: var(--amber2); }
+  .cal-cell.rest-day { background: var(--bg2); border-color: var(--border); opacity: 0.7; }
+  .cal-cell.future { opacity: 0.4; cursor: not-allowed; }
+
+  .cell-num {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 2px;
+  }
+
+  .cell-num.today { color: var(--green); }
+
+  .cell-icons { display: flex; gap: 2px; flex-wrap: wrap; margin-top: auto; }
+  .cell-icon { font-size: 10px; }
+
+  .cal-cell.done .cell-num { color: var(--green); }
+  .cal-cell.partial .cell-num { color: var(--amber); }
+
+  .check-indicator {
+    position: absolute;
+    top: 4px; right: 4px;
+    font-size: 10px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 1.75rem;
+    width: 420px;
+    max-width: 90vw;
+    animation: slideUp 0.2s ease;
+  }
+
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .modal h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 4px; }
+  .modal .modal-date { font-size: 12px; color: var(--text3); font-family: var(--font-mono); margin-bottom: 1.25rem; }
+
+  .modal-section { margin-bottom: 1rem; }
+  .modal-section label { font-size: 12px; color: var(--text3); display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--font-mono); }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .check-row:hover { border-color: var(--border2); background: var(--surface); }
+  .check-row.checked { border-color: var(--green2); background: var(--green3); }
+
+  .check-row input[type=checkbox] { display: none; }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--text3);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.15s;
+  }
+
+  .check-row.checked .check-box { background: var(--green); border-color: var(--green); color: #fff; }
+
+  .check-label { font-size: 13px; color: var(--text2); }
+  .check-row.checked .check-label { color: var(--text); }
+
+  .modal-note {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    resize: none;
+    outline: none;
+    margin-bottom: 1rem;
+    transition: border-color 0.15s;
+  }
+
+  .modal-note:focus { border-color: var(--green2); }
+
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: var(--font-body);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-ghost { background: transparent; color: var(--text2); }
+  .btn-ghost:hover { background: var(--surface); color: var(--text); }
+
+  .btn-primary { background: var(--green); border-color: var(--green); color: #000; font-weight: 500; }
+  .btn-primary:hover { background: #5bc890; }
+
+  /* TREINOS */
+  .phase-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .phase-card {
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .phase-card.p1::before { background: var(--blue); }
+  .phase-card.p2::before { background: var(--green); }
+  .phase-card.p3::before { background: var(--amber); }
+  .phase-card.p4::before { background: var(--purple); }
+  .phase-card.active-phase { border-color: var(--border2); background: var(--surface); }
+
+  .phase-card h4 { font-size: 11px; font-family: var(--font-mono); color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .phase-card h3 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .phase-card p { font-size: 11px; color: var(--text3); line-height: 1.5; }
+
+  .treino-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .t-tab {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text3);
+    font-size: 12px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .t-tab:hover { background: var(--surface2); color: var(--text2); }
+  .t-tab.active { background: var(--surface2); border-color: var(--border2); color: var(--text); }
+
+  .treino-panel { display: none; }
+  .treino-panel.active { display: block; }
+
+  .ex-list { list-style: none; }
+
+  .ex-item {
+    display: grid;
+    grid-template-columns: 1fr 100px 80px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .ex-item:last-child { border-bottom: none; }
+  .ex-item-name { font-size: 13px; color: var(--text); }
+  .ex-item-focus { font-size: 10px; color: var(--text3); margin-top: 2px; font-family: var(--font-mono); }
+  .ex-item-sets { font-size: 12px; color: var(--text2); font-family: var(--font-mono); }
+  .ex-item-badge { font-size: 10px; padding: 2px 8px; border-radius: 4px; text-align: center; }
+
+  /* ALIMENTACAO */
+  .macro-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .macro-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .macro-val { font-size: 1.5rem; font-weight: 500; }
+  .macro-unit { font-size: 11px; color: var(--text3); }
+  .macro-bar-v {
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    margin: 8px 0 4px;
+  }
+  .macro-label { font-size: 11px; color: var(--text3); font-family: var(--font-mono); }
+
+  .meals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+
+  .meal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .meal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .meal-time { font-size: 12px; font-weight: 500; color: var(--text); }
+  .meal-kcal { font-size: 11px; font-family: var(--font-mono); color: var(--text3); }
+
+  .meal-body { padding: 12px 14px; }
+  .meal-body p { font-size: 12px; color: var(--text2); line-height: 1.7; }
+
+  .meal-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .meal-check:hover { color: var(--green); }
+
+  .meal-check-box {
+    width: 16px; height: 16px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+
+  .meal-check.done .meal-check-box { background: var(--green); border-color: var(--green); color: #fff; }
+  .meal-check.done { color: var(--green); }
+
+  /* SUPLEMENTOS */
+  .supp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  .supp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .supp-icon { font-size: 20px; flex-shrink: 0; }
+
+  .supp-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .supp-dose { font-size: 11px; color: var(--text3); font-family: var(--font-mono); margin-bottom: 4px; }
+  .supp-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  .priority-badge { font-size: 9px; padding: 2px 6px; border-radius: 3px; font-family: var(--font-mono); margin-bottom: 4px; display: inline-block; }
+  .p1-badge { background: rgba(76,175,125,0.2); color: var(--green); }
+  .p2-badge { background: rgba(91,156,246,0.2); color: var(--blue); }
+  .p3-badge { background: rgba(232,168,56,0.2); color: var(--amber); }
+
+  /* PROGRESSO */
+  .progress-section { margin-bottom: 1.5rem; }
+
+  .body-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+
+  .metric-input-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  .metric-input-label { font-size: 11px; color: var(--text3); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+
+  .metric-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .metric-input {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    padding: 6px 10px;
+    width: 80px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .metric-input:focus { border-color: var(--green2); }
+
+  .metric-unit { font-size: 12px; color: var(--text3); }
+
+  .metric-delta { font-size: 11px; font-family: var(--font-mono); padding: 2px 6px; border-radius: 4px; }
+  .delta-down { background: rgba(76,175,125,0.2); color: var(--green); }
+  .delta-up { background: rgba(224,92,92,0.2); color: var(--red); }
+
+  .log-save-btn {
+    margin-top: 8px;
+    padding: 5px 12px;
+    background: var(--green);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+
+  .log-save-btn:hover { background: #5bc890; }
+
+  .progress-chart-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .progress-chart-wrap h3 { font-size: 13px; font-weight: 500; margin-bottom: 12px; color: var(--text); }
+
+  .chart-svg { width: 100%; height: 140px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--green);
+    color: #000;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 300;
+    pointer-events: none;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .main { padding: 1rem; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .phase-timeline { grid-template-columns: repeat(2, 1fr); }
+    .macro-panel { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .meals-grid { grid-template-columns: 1fr; }
+    .supp-grid { grid-template-columns: 1fr; }
+    .body-metrics { grid-template-columns: 1fr 1fr; }
+    .header-stats { display: none; }
+    .dash-hero { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">TriPlan <span>— Projeto Anual</span></div>
+  <div class="header-stats">
+    <div class="hstat"><strong id="hstat-streak">0</strong>dias seguidos</div>
+    <div class="hstat"><strong id="hstat-done">0%</strong>este mês</div>
+    <div class="hstat"><strong id="hstat-week">0/6</strong>esta semana</div>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="nav-tab active" onclick="goPage('dashboard', this)">Dashboard</button>
+  <button class="nav-tab" onclick="goPage('calendario', this)">Calendário</button>
+  <button class="nav-tab" onclick="goPage('treinos', this)">Treinos</button>
+  <button class="nav-tab" onclick="goPage('alimentacao', this)">Alimentação</button>
+  <button class="nav-tab" onclick="goPage('suplementos', this)">Suplementos</button>
+  <button class="nav-tab" onclick="goPage('progresso', this)">Progresso</button>
+</nav>
+
+<main class="main">
+
+  <!-- DASHBOARD -->
+  <div id="page-dashboard" class="page active">
+    <div class="dash-hero">
+      <div>
+        <h1>Bom dia.<br>Hora de <em>construir</em>.</h1>
+        <p id="dash-phase-desc">Fase 1 · Base e adaptação · Meses 1–3</p>
+      </div>
+      <div class="progress-ring-wrap">
+        <svg width="90" height="90" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="36" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="7"/>
+          <circle id="ring-circle" cx="45" cy="45" r="36" fill="none" stroke="#4caf7d" stroke-width="7"
+            stroke-dasharray="226.2" stroke-dashoffset="226.2"
+            stroke-linecap="round" transform="rotate(-90 45 45)"
+            style="transition: stroke-dashoffset 0.6s ease"/>
+          <text id="ring-pct" x="45" y="45" text-anchor="middle" dy="0.35em" fill="#e8ede8" font-family="DM Mono" font-size="14" font-weight="500">0%</text>
+        </svg>
+        <div class="ring-label">do ano completo</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Dias completados</div>
+        <div class="kpi-val green" id="kpi-total">0</div>
+        <div class="kpi-sub">de treinos registrados</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Sequência atual</div>
+        <div class="kpi-val amber" id="kpi-streak">0</div>
+        <div class="kpi-sub">dias consecutivos</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Musculação</div>
+        <div class="kpi-val blue" id="kpi-muscu">0</div>
+        <div class="kpi-sub">sessões completadas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Triathlon</div>
+        <div class="kpi-val" id="kpi-tri">0</div>
+        <div class="kpi-sub">sessões completadas</div>
+      </div>
+    </div>
+
+    <div class="section-label">Esta semana</div>
+    <div class="week-grid-dash" id="week-dash"></div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Histórico de atividade</h3>
+        <div class="streak-bar" id="streak-dots"></div>
+      </div>
+      <div class="card">
+        <h3>Hoje — check-in rápido</h3>
+        <div id="quick-checkin"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDÁRIO -->
+  <div id="page-calendario" class="page">
+    <div class="cal-controls">
+      <div class="cal-nav">
+        <button class="cal-btn" onclick="changeMonth(-1)">&#8592;</button>
+        <div class="cal-month" id="cal-month-label"></div>
+        <button class="cal-btn" onclick="changeMonth(1)">&#8594;</button>
+      </div>
+      <div class="cal-legend">
+        <div class="leg"><div class="leg-dot" style="background:var(--green)"></div>Completo</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--amber)"></div>Parcial</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--surface2)"></div>Sem treino</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--bg2)"></div>Descanso</div>
+      </div>
+    </div>
+    <div class="cal-grid-head" id="cal-head"></div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+
+  <!-- TREINOS -->
+  <div id="page-treinos" class="page">
+    <div class="section-label">Fases do ano</div>
+    <div class="phase-timeline">
+      <div class="phase-card p1 active-phase">
+        <h4>Fase 1 · M 1–3</h4>
+        <h3>Base</h3>
+        <p>Adaptação, aprender movimentos, déficit leve</p>
+      </div>
+      <div class="phase-card p2">
+        <h4>Fase 2 · M 4–6</h4>
+        <h3>Hipertrofia</h3>
+        <p>Volume máximo, ombros e bíceps em foco</p>
+      </div>
+      <div class="phase-card p3">
+        <h4>Fase 3 · M 7–9</h4>
+        <h3>Especialização</h3>
+        <p>Queima + refinamento técnico</p>
+      </div>
+      <div class="phase-card p4">
+        <h4>Fase 4 · M 10–12</h4>
+        <h3>Consolidação</h3>
+        <p>Manutenção, performance triathlon</p>
+      </div>
+    </div>
+
+    <div class="section-label">Divisão de treinos</div>
+    <div class="treino-tabs">
+      <button class="t-tab active" onclick="showTreino('push', this)">Treino A — Push</button>
+      <button class="t-tab" onclick="showTreino('pull', this)">Treino B — Pull</button>
+      <button class="t-tab" onclick="showTreino('legs', this)">Treino C — Legs</button>
+      <button class="t-tab" onclick="showTreino('tri', this)">Triathlon</button>
+    </div>
+
+    <div id="treino-push" class="treino-panel active card">
+      <ul class="ex-list">
+        <li class="ex-item"><div><div class="ex-item-name">Desenvolvimento com halteres</div><div class="ex-item-focus">DELTÓIDE ANTERIOR / MÉDIO</div></div><div class="ex-item-sets">4 × 10–12</div><span class="ex-item-badge" style="background:rgba(91,156,246,0.15);color:var(--blue)">Prioridade</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Elevação lateral (cabo ou halter)</div><div class="ex-item-focus">DELTÓIDE MÉDIO</div></div><div class="ex-item-sets">4 × 12–15</div><span class="ex-item-badge" style="background:rgba(91,156,246,0.15);color:var(--blue)">Prioridade</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Elevação frontal alternada</div><div class="ex-item-focus">DELTÓIDE ANTERIOR</div></div><div class="ex-item-sets">3 × 12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Supino inclinado com halteres</div><div class="ex-item-focus">PEITORAL SUPERIOR</div></div><div class="ex-item-sets">3 × 10–12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Crucifixo inclinado</div><div class="ex-item-focus">PEITORAL</div></div><div class="ex-item-sets">3 × 12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Tríceps corda (cabo)</div><div class="ex-item-focus">TRÍCEPS</div></div><div class="ex-item-sets">3 × 12–15</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Face pull (retração escapular)</div><div class="ex-item-focus">SAÚDE DO OMBRO</div></div><div class="ex-item-sets">3 × 15</div><span class="ex-item-badge" style="background:rgba(76,175,125,0.15);color:var(--green)">Essencial</span></li>
+      </ul>
+    </div>
+
+    <div id="treino-pull" class="treino-panel card">
+      <ul class="ex-list">
+        <li class="ex-item"><div><div class="ex-item-name">Rosca direta com barra</div><div class="ex-item-focus">BÍCEPS</div></div><div class="ex-item-sets">4 × 10–12</div><span class="ex-item-badge" style="background:rgba(91,156,246,0.15);color:var(--blue)">Prioridade</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Rosca concentrada (halter)</div><div class="ex-item-focus">BÍCEPS — PICO</div></div><div class="ex-item-sets">3 × 12 cada</div><span class="ex-item-badge" style="background:rgba(91,156,246,0.15);color:var(--blue)">Prioridade</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Rosca martelo</div><div class="ex-item-focus">ANTEBRAÇO / BRAQUIAL</div></div><div class="ex-item-sets">3 × 12</div><span class="ex-item-badge" style="background:rgba(91,156,246,0.15);color:var(--blue)">Prioridade</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Puxada frontal (pegada supinada)</div><div class="ex-item-focus">DORSAL / BÍCEPS</div></div><div class="ex-item-sets">4 × 10–12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Remada curvada com barra</div><div class="ex-item-focus">DORSAL</div></div><div class="ex-item-sets">3 × 10</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Rosca inversa</div><div class="ex-item-focus">ANTEBRAÇO</div></div><div class="ex-item-sets">3 × 15</div><span class="ex-item-badge" style="background:rgba(91,156,246,0.15);color:var(--blue)">Prioridade</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Pullover com halter</div><div class="ex-item-focus">DORSAL / EXPANSÃO TORÁCICA</div></div><div class="ex-item-sets">3 × 12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+      </ul>
+    </div>
+
+    <div id="treino-legs" class="treino-panel card">
+      <ul class="ex-list">
+        <li class="ex-item"><div><div class="ex-item-name">Agachamento livre ou goblet squat</div><div class="ex-item-focus">QUADRÍCEPS / GLÚTEOS</div></div><div class="ex-item-sets">4 × 10–12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Leg press</div><div class="ex-item-focus">QUADRÍCEPS</div></div><div class="ex-item-sets">3 × 12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Stiff com halteres</div><div class="ex-item-focus">POSTERIOR DE COXA / GLÚTEO</div></div><div class="ex-item-sets">3 × 12</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Hip thrust (elevação pélvica)</div><div class="ex-item-focus">GLÚTEO MÁXIMO</div></div><div class="ex-item-sets">3 × 15</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Normal</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Prancha abdominal</div><div class="ex-item-focus">CORE</div></div><div class="ex-item-sets">3 × 45s</div><span class="ex-item-badge" style="background:rgba(76,175,125,0.15);color:var(--green)">Essencial</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Abdominal bicicleta</div><div class="ex-item-focus">CORE OBLÍQUOS</div></div><div class="ex-item-sets">3 × 20</div><span class="ex-item-badge" style="background:rgba(76,175,125,0.15);color:var(--green)">Essencial</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Dead bug</div><div class="ex-item-focus">CORE ESTABILIZADOR</div></div><div class="ex-item-sets">3 × 12</div><span class="ex-item-badge" style="background:rgba(76,175,125,0.15);color:var(--green)">Essencial</span></li>
+      </ul>
+    </div>
+
+    <div id="treino-tri" class="treino-panel card">
+      <ul class="ex-list">
+        <li class="ex-item"><div><div class="ex-item-name">Natação — técnica / moderado</div><div class="ex-item-focus">SEGUNDA / QUINTA</div></div><div class="ex-item-sets">30–60 min</div><span class="ex-item-badge" style="background:rgba(75,200,168,0.15);color:var(--teal)">Tri</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Corrida — ritmo moderado (Z2)</div><div class="ex-item-focus">TERÇA / SEXTA LEVE</div></div><div class="ex-item-sets">45–60 min</div><span class="ex-item-badge" style="background:rgba(75,200,168,0.15);color:var(--teal)">Tri</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Ciclismo — longo Z2</div><div class="ex-item-focus">SÁBADO</div></div><div class="ex-item-sets">60–90 min</div><span class="ex-item-badge" style="background:rgba(75,200,168,0.15);color:var(--teal)">Tri</span></li>
+        <li class="ex-item"><div><div class="ex-item-name">Descanso ativo / mobilidade</div><div class="ex-item-focus">DOMINGO</div></div><div class="ex-item-sets">30 min</div><span class="ex-item-badge" style="background:rgba(255,255,255,0.05);color:var(--text3)">Leve</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ALIMENTAÇÃO -->
+  <div id="page-alimentacao" class="page">
+    <div class="section-label">Metas diárias</div>
+    <div class="macro-panel">
+      <div class="macro-card">
+        <div class="macro-val" style="color:var(--text)">2.650</div>
+        <div class="macro-bar-v" style="background:linear-gradient(90deg,var(--green),var(--green2))"></div>
+        <div class="macro-label">KCAL / DIA</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-val" style="color:var(--green)">190g</div>
+        <div class="macro-bar-v" style="background:var(--green)"></div>
+        <div class="macro-label">PROTEÍNA</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-val" style="color:var(--blue)">280g</div>
+        <div class="macro-bar-v" style="background:var(--blue)"></div>
+        <div class="macro-label">CARBOIDRATOS</div>
+      </div>
+      <div class="macro-card">
+        <div class="macro-val" style="color:var(--amber)">75g</div>
+        <div class="macro-bar-v" style="background:var(--amber)"></div>
+        <div class="macro-label">GORDURAS</div>
+      </div>
+    </div>
+
+    <div class="section-label">Refeições — marque as que fez hoje</div>
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-head"><span class="meal-time">☀️ Café da manhã</span><span class="meal-kcal">~550 kcal</span></div>
+        <div class="meal-body">
+          <p>2 ovos + 3 claras · Aveia 60g com banana e mel · Café preto · Whey opcional se treino for cedo</p>
+          <div class="meal-check" id="meal-0" onclick="toggleMeal(0)"><div class="meal-check-box" id="mbox-0"></div>Marcar como feito hoje</div>
+        </div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-head"><span class="meal-time">⚡ Pós-treino</span><span class="meal-kcal">~350 kcal</span></div>
+        <div class="meal-body">
+          <p>Whey 30g + banana ou tâmaras · Consumir em até 30–60 min após musculação</p>
+          <div class="meal-check" id="meal-1" onclick="toggleMeal(1)"><div class="meal-check-box" id="mbox-1"></div>Marcar como feito hoje</div>
+        </div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-head"><span class="meal-time">🍽 Almoço</span><span class="meal-kcal">~700 kcal</span></div>
+        <div class="meal-body">
+          <p>Frango ou peixe 180g · Arroz integral + feijão · Legumes refogados à vontade · Azeite 1 col.</p>
+          <div class="meal-check" id="meal-2" onclick="toggleMeal(2)"><div class="meal-check-box" id="mbox-2"></div>Marcar como feito hoje</div>
+        </div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-head"><span class="meal-time">🥜 Lanche da tarde</span><span class="meal-kcal">~350 kcal</span></div>
+        <div class="meal-body">
+          <p>Iogurte grego 200g + granola sem açúcar + frutas vermelhas · Ou cottage com castanhas</p>
+          <div class="meal-check" id="meal-3" onclick="toggleMeal(3)"><div class="meal-check-box" id="mbox-3"></div>Marcar como feito hoje</div>
+        </div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-head"><span class="meal-time">🌙 Jantar</span><span class="meal-kcal">~550 kcal</span></div>
+        <div class="meal-body">
+          <p>Peixe ou carne magra 150g · Batata doce ou macarrão integral · Salada verde com azeite e limão</p>
+          <div class="meal-check" id="meal-4" onclick="toggleMeal(4)"><div class="meal-check-box" id="mbox-4"></div>Marcar como feito hoje</div>
+        </div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-head"><span class="meal-time">🌛 Ceia (opcional)</span><span class="meal-kcal">~150 kcal</span></div>
+        <div class="meal-body">
+          <p>Caseína 25g ou iogurte grego simples · Proteína lenta para recuperação muscular noturna</p>
+          <div class="meal-check" id="meal-5" onclick="toggleMeal(5)"><div class="meal-check-box" id="mbox-5"></div>Marcar como feito hoje</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPLEMENTOS -->
+  <div id="page-suplementos" class="page">
+    <div class="section-label">Stack de suplementação</div>
+    <div class="supp-grid">
+      <div class="supp-card">
+        <div class="supp-icon">🥤</div>
+        <div>
+          <div class="priority-badge p1-badge">PRIORIDADE 1</div>
+          <div class="supp-name">Whey Protein</div>
+          <div class="supp-dose">30g · logo após musculação</div>
+          <div class="supp-desc">Fundamental para atingir 190g/dia de proteína sem excessos. Isolado ou concentrado.</div>
+        </div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-icon">💪</div>
+        <div>
+          <div class="priority-badge p1-badge">PRIORIDADE 1</div>
+          <div class="supp-name">Creatina monohidratada</div>
+          <div class="supp-dose">5g/dia · todos os dias</div>
+          <div class="supp-desc">Melhor relação custo-benefício em suplementação. Aumenta força, volume e recuperação. Beba bastante água.</div>
+        </div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-icon">☕</div>
+        <div>
+          <div class="priority-badge p2-badge">PRIORIDADE 2</div>
+          <div class="supp-name">Cafeína</div>
+          <div class="supp-dose">100–200mg · pré-treino (antes das 14h)</div>
+          <div class="supp-desc">Melhora foco, força e queima de gordura. Não use após 14h para proteger o sono.</div>
+        </div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-icon">🐟</div>
+        <div>
+          <div class="priority-badge p2-badge">PRIORIDADE 2</div>
+          <div class="supp-name">Ômega-3 (EPA+DHA)</div>
+          <div class="supp-dose">2–3g/dia · com refeição</div>
+          <div class="supp-desc">Reduz inflamação sistêmica — essencial para quem treina diariamente. Auxilia na redução de gordura visceral.</div>
+        </div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-icon">☀️</div>
+        <div>
+          <div class="priority-badge p2-badge">PRIORIDADE 2</div>
+          <div class="supp-name">Vitamina D3 + K2</div>
+          <div class="supp-dose">2.000–4.000 UI D3 · 100mcg K2 · com gordura</div>
+          <div class="supp-desc">Impacta testosterona, recuperação e imunidade. Maioria dos brasileiros tem deficiência.</div>
+        </div>
+      </div>
+      <div class="supp-card">
+        <div class="supp-icon">🚴</div>
+        <div>
+          <div class="priority-badge p3-badge">TRIATHLON</div>
+          <div class="supp-name">Carboidrato rápido</div>
+          <div class="supp-dose">durante treinos acima de 60 min</div>
+          <div class="supp-desc">Maltodextrina ou gel energético. Evita degradação muscular durante esforço prolongado.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESSO -->
+  <div id="page-progresso" class="page">
+    <div class="section-label">Medidas corporais — registro mensal</div>
+    <div class="body-metrics">
+      <div class="metric-input-card">
+        <div class="metric-input-label">Peso</div>
+        <div class="metric-input-row">
+          <input type="number" class="metric-input" id="m-peso" placeholder="86" step="0.1">
+          <span class="metric-unit">kg</span>
+          <span class="metric-delta delta-down" id="d-peso" style="display:none"></span>
+        </div>
+        <button class="log-save-btn" onclick="saveMetric('peso')">Salvar</button>
+      </div>
+      <div class="metric-input-card">
+        <div class="metric-input-label">Circunf. abdominal</div>
+        <div class="metric-input-row">
+          <input type="number" class="metric-input" id="m-abdominal" placeholder="--" step="0.5">
+          <span class="metric-unit">cm</span>
+          <span class="metric-delta" id="d-abdominal" style="display:none"></span>
+        </div>
+        <button class="log-save-btn" onclick="saveMetric('abdominal')">Salvar</button>
+      </div>
+      <div class="metric-input-card">
+        <div class="metric-input-label">Circunf. bíceps (D)</div>
+        <div class="metric-input-row">
+          <input type="number" class="metric-input" id="m-biceps" placeholder="--" step="0.5">
+          <span class="metric-unit">cm</span>
+          <span class="metric-delta delta-down" id="d-biceps" style="display:none"></span>
+        </div>
+        <button class="log-save-btn" onclick="saveMetric('biceps')">Salvar</button>
+      </div>
+      <div class="metric-input-card">
+        <div class="metric-input-label">Circunf. ombro</div>
+        <div class="metric-input-row">
+          <input type="number" class="metric-input" id="m-ombro" placeholder="--" step="0.5">
+          <span class="metric-unit">cm</span>
+          <span class="metric-delta" id="d-ombro" style="display:none"></span>
+        </div>
+        <button class="log-save-btn" onclick="saveMetric('ombro')">Salvar</button>
+      </div>
+      <div class="metric-input-card">
+        <div class="metric-input-label">% Gordura (estimado)</div>
+        <div class="metric-input-row">
+          <input type="number" class="metric-input" id="m-gordura" placeholder="--" step="0.5">
+          <span class="metric-unit">%</span>
+          <span class="metric-delta" id="d-gordura" style="display:none"></span>
+        </div>
+        <button class="log-save-btn" onclick="saveMetric('gordura')">Salvar</button>
+      </div>
+      <div class="metric-input-card">
+        <div class="metric-input-label">Antebraço (D)</div>
+        <div class="metric-input-row">
+          <input type="number" class="metric-input" id="m-antebraco" placeholder="--" step="0.5">
+          <span class="metric-unit">cm</span>
+          <span class="metric-delta" id="d-antebraco" style="display:none"></span>
+        </div>
+        <button class="log-save-btn" onclick="saveMetric('antebraco')">Salvar</button>
+      </div>
+    </div>
+
+    <div class="progress-chart-wrap">
+      <h3>Evolução do peso (kg)</h3>
+      <svg class="chart-svg" id="peso-chart" viewBox="0 0 700 130" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="progress-chart-wrap">
+      <h3>Circunferência abdominal (cm)</h3>
+      <svg class="chart-svg" id="abd-chart" viewBox="0 0 700 130" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">Metas ao fim de 12 meses</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        <li style="font-size:13px;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center"><span style="color:var(--green)">→</span>Peso: 78–80 kg com maior densidade muscular</li>
+        <li style="font-size:13px;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center"><span style="color:var(--green)">→</span>Gordura corporal: 12–14% (de ~18–20%)</li>
+        <li style="font-size:13px;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center"><span style="color:var(--green)">→</span>Circunferência abdominal: redução de 8–12 cm</li>
+        <li style="font-size:13px;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center"><span style="color:var(--green)">→</span>Bíceps e ombros: +3–4 cm de circunferência</li>
+        <li style="font-size:13px;color:var(--text2);padding:8px 0;display:flex;gap:8px;align-items:center"><span style="color:var(--green)">→</span>Performance triathlon: melhora em potência e eficiência</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <h3 id="modal-title">Dia 01</h3>
+    <div class="modal-date" id="modal-date"></div>
+
+    <div class="modal-section">
+      <label>Musculação</label>
+      <div class="check-row" id="chk-muscu" onclick="toggleCheck('muscu')">
+        <div class="check-box" id="cbox-muscu">✓</div>
+        <input type="checkbox" id="cb-muscu">
+        <span class="check-label" id="clabel-muscu">Treino A – Push</span>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <label>Triathlon</label>
+      <div class="check-row" id="chk-swim" onclick="toggleCheck('swim')">
+        <div class="check-box" id="cbox-swim">✓</div>
+        <input type="checkbox" id="cb-swim">
+        <span class="check-label">🏊 Natação</span>
+      </div>
+      <div class="check-row" id="chk-bike" onclick="toggleCheck('bike')">
+        <div class="check-box" id="cbox-bike">✓</div>
+        <input type="checkbox" id="cb-bike">
+        <span class="check-label">🚴 Ciclismo</span>
+      </div>
+      <div class="check-row" id="chk-run" onclick="toggleCheck('run')">
+        <div class="check-box" id="cbox-run">✓</div>
+        <input type="checkbox" id="cb-run">
+        <span class="check-label">🏃 Corrida</span>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <label>Alimentação</label>
+      <div class="check-row" id="chk-diet" onclick="toggleCheck('diet')">
+        <div class="check-box" id="cbox-diet">✓</div>
+        <input type="checkbox" id="cb-diet">
+        <span class="check-label">Dieta no ponto hoje</span>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <label>Notas rápidas</label>
+      <textarea class="modal-note" id="modal-note" rows="3" placeholder="Como foi? Carga, sensações, observações..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveDay()">Salvar dia</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== STATE =====
+const STATE_KEY = 'triplan_v1';
+let state = {
+  days: {},       // { 'YYYY-MM-DD': { muscu, swim, bike, run, diet, note } }
+  metrics: {},    // { 'YYYY-MM-DD': { peso, abdominal, biceps, ombro, gordura, antebraco } }
+  mealsToday: [], // [0,1,2,3,4,5] indices
+};
+
+function loadState() {
+  try { state = JSON.parse(localStorage.getItem(STATE_KEY)) || state; } catch(e) {}
+  if (!state.days) state.days = {};
+  if (!state.metrics) state.metrics = {};
+  if (!state.mealsToday) state.mealsToday = [];
+}
+
+function saveState() {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+// ===== UTILS =====
+function dateKey(d) {
+  return d.toISOString().slice(0, 10);
+}
+
+function todayKey() {
+  return dateKey(new Date());
+}
+
+function isRestDay(date) {
+  return date.getDay() === 0; // Sunday
+}
+
+function getDayType(date) {
+  const d = date.getDay();
+  if (d === 0) return 'rest';
+  if (d === 1) return 'A+swim'; // Mon: Push + swim
+  if (d === 2) return 'run';    // Tue: run
+  if (d === 3) return 'B+bike'; // Wed: Pull + bike
+  if (d === 4) return 'swim';   // Thu: swim
+  if (d === 5) return 'C+run';  // Fri: Legs + run
+  if (d === 6) return 'bike';   // Sat: long bike
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== NAVIGATION =====
+function goPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  el.classList.add('active');
+  if (id === 'calendario') renderCalendar();
+  if (id === 'progresso') renderCharts();
+}
+
+// ===== DASHBOARD =====
+function renderDashboard() {
+  const today = new Date();
+  const tk = todayKey();
+  const allKeys = Object.keys(state.days);
+  const done = allKeys.filter(k => {
+    const d = state.days[k];
+    return d && (d.muscu || d.swim || d.bike || d.run);
+  });
+
+  // KPIs
+  document.getElementById('kpi-total').textContent = done.length;
+  document.getElementById('kpi-muscu').textContent = allKeys.filter(k => state.days[k]?.muscu).length;
+  document.getElementById('kpi-tri').textContent = allKeys.filter(k => state.days[k] && (state.days[k].swim || state.days[k].bike || state.days[k].run)).length;
+
+  // Streak
+  let streak = 0;
+  let d = new Date(today);
+  while(true) {
+    const k = dateKey(d);
+    const entry = state.days[k];
+    if (entry && (entry.muscu || entry.swim || entry.bike || entry.run || isRestDay(d))) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else break;
+  }
+  document.getElementById('kpi-streak').textContent = streak;
+  document.getElementById('hstat-streak').textContent = streak;
+
+  // Header: month done
+  const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+  const monthDays = [];
+  for (let dd = new Date(monthStart); dd <= today; dd.setDate(dd.getDate() + 1)) {
+    monthDays.push(dateKey(new Date(dd)));
+  }
+  const monthDone = monthDays.filter(k => state.days[k] && (state.days[k].muscu || state.days[k].swim || state.days[k].bike || state.days[k].run)).length;
+  const monthPct = monthDays.length > 0 ? Math.round(monthDone / monthDays.length * 100) : 0;
+  document.getElementById('hstat-done').textContent = monthPct + '%';
+
+  // Ring progress (year)
+  const yearStart = new Date(today.getFullYear(), 0, 1);
+  const dayOfYear = Math.floor((today - yearStart) / 86400000) + 1;
+  const yearPct = Math.round(dayOfYear / 365 * 100);
+  const circumference = 226.2;
+  const offset = circumference - (yearPct / 100) * circumference;
+  document.getElementById('ring-circle').style.strokeDashoffset = offset;
+  document.getElementById('ring-pct').textContent = yearPct + '%';
+
+  // Week grid
+  const weekEl = document.getElementById('week-dash');
+  weekEl.innerHTML = '';
+  const weekDays = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+  for (let i = 0; i < 7; i++) {
+    const dd = new Date(today);
+    dd.setDate(today.getDate() - today.getDay() + i);
+    const k = dateKey(dd);
+    const entry = state.days[k] || {};
+    const isToday = k === tk;
+    const future = dd > today;
+    const rest = dd.getDay() === 0;
+
+    let cls = 'wday';
+    if (isToday) cls += ' today';
+    if (rest) cls += ' rest';
+    else if (!future) {
+      const hasDone = entry.muscu || entry.swim || entry.bike || entry.run;
+      const hasPartial = Object.values(entry).some(Boolean);
+      if (hasDone) cls += ' done';
+      else if (hasPartial) cls += ' partial';
+    }
+
+    const dayType = getDayType(dd);
+    let tags = '';
+    if (!rest) {
+      if (dayType.includes('A') || dayType.includes('B') || dayType.includes('C')) {
+        tags += `<div class="wday-tag tag-muscu">💪 Muscu</div>`;
+      }
+      if (dayType.includes('swim') || dayType.includes('run') || dayType.includes('bike')) {
+        tags += `<div class="wday-tag tag-tri">🏃 Tri</div>`;
+      }
+    } else {
+      tags = `<div class="wday-tag tag-rest">Descanso</div>`;
+    }
+
+    weekEl.innerHTML += `
+      <div class="${cls}" onclick="${!rest && !future ? `openModal('${k}')` : ''}">
+        <div class="wday-name">${weekDays[i]}</div>
+        <div class="wday-num">${dd.getDate()}</div>
+        <div class="wday-tags">${tags}</div>
+      </div>`;
+  }
+
+  // Header week stat
+  const weekDone = [0,1,2,3,4,5,6].filter(i => {
+    const dd = new Date(today);
+    dd.setDate(today.getDate() - today.getDay() + i);
+    const k = dateKey(dd);
+    const entry = state.days[k] || {};
+    return entry.muscu || entry.swim || entry.bike || entry.run;
+  }).length;
+  document.getElementById('hstat-week').textContent = weekDone + '/6';
+
+  // Streak dots (last 30 days)
+  const dotsEl = document.getElementById('streak-dots');
+  dotsEl.innerHTML = '';
+  for (let i = 29; i >= 0; i--) {
+    const dd = new Date(today);
+    dd.setDate(today.getDate() - i);
+    const k = dateKey(dd);
+    const entry = state.days[k] || {};
+    const rest = dd.getDay() === 0;
+    let cls = 'streak-dot';
+    if (rest) cls = 'streak-dot';
+    else if (entry.muscu || entry.swim || entry.bike || entry.run) cls += ' done';
+    else if (dd < today && !rest) cls += ' miss';
+    dotsEl.innerHTML += `<div class="${cls}" title="${k}"></div>`;
+  }
+
+  // Quick check-in
+  const qEl = document.getElementById('quick-checkin');
+  const todayEntry = state.days[tk] || {};
+  const dayT = getDayType(today);
+  let quickHtml = '';
+  if (today.getDay() === 0) {
+    quickHtml = '<p style="font-size:13px;color:var(--text3)">Hoje é domingo — dia de descanso e recuperação. 💤</p>';
+  } else {
+    const items = [];
+    if (dayT.includes('A')) items.push({key:'muscu', label:'Treino A — Push', icon:'💪'});
+    if (dayT.includes('B')) items.push({key:'muscu', label:'Treino B — Pull', icon:'💪'});
+    if (dayT.includes('C')) items.push({key:'muscu', label:'Treino C — Legs', icon:'💪'});
+    if (dayT.includes('swim')) items.push({key:'swim', label:'Natação', icon:'🏊'});
+    if (dayT.includes('bike')) items.push({key:'bike', label:'Ciclismo', icon:'🚴'});
+    if (dayT.includes('run')) items.push({key:'run', label:'Corrida', icon:'🏃'});
+
+    items.forEach(item => {
+      const done = todayEntry[item.key];
+      quickHtml += `<div class="check-row ${done ? 'checked' : ''}" onclick="quickToggle('${tk}','${item.key}',this)">
+        <div class="check-box">${done ? '✓' : ''}</div>
+        <span class="check-label">${item.icon} ${item.label}</span>
+      </div>`;
+    });
+  }
+  qEl.innerHTML = quickHtml;
+}
+
+function quickToggle(k, field, el) {
+  if (!state.days[k]) state.days[k] = {};
+  state.days[k][field] = !state.days[k][field];
+  saveState();
+  el.classList.toggle('checked');
+  const box = el.querySelector('.check-box');
+  box.textContent = state.days[k][field] ? '✓' : '';
+  renderDashboard();
+  toast(state.days[k][field] ? '✅ Marcado!' : 'Desmarcado');
+}
+
+// ===== CALENDAR =====
+let calYear, calMonth;
+
+function initCalendar() {
+  const today = new Date();
+  calYear = today.getFullYear();
+  calMonth = today.getMonth();
+}
+
+function changeMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('cal-month-label').textContent = months[calMonth] + ' ' + calYear;
+
+  const head = document.getElementById('cal-head');
+  head.innerHTML = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(d => `<div class="cal-head-cell">${d}</div>`).join('');
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.innerHTML += `<div class="cal-cell empty"></div>`;
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(calYear, calMonth, day);
+    const k = dateKey(d);
+    const entry = state.days[k] || {};
+    const isToday = k === dateKey(today);
+    const future = d > today;
+    const rest = d.getDay() === 0;
+
+    let cls = 'cal-cell';
+    if (isToday) cls += ' today';
+    if (rest) cls += ' rest-day';
+    else if (future) cls += ' future';
+    else {
+      const has = entry.muscu || entry.swim || entry.bike || entry.run;
+      const diet = entry.diet;
+      if (has && diet) cls += ' done';
+      else if (has || diet) cls += ' partial';
+    }
+
+    let icons = '';
+    if (entry.muscu) icons += `<span class="cell-icon">💪</span>`;
+    if (entry.swim) icons += `<span class="cell-icon">🏊</span>`;
+    if (entry.bike) icons += `<span class="cell-icon">🚴</span>`;
+    if (entry.run) icons += `<span class="cell-icon">🏃</span>`;
+    if (entry.diet) icons += `<span class="cell-icon">🥗</span>`;
+    if (entry.note) icons += `<span class="cell-icon">📝</span>`;
+
+    const clickable = !rest && !future;
+
+    grid.innerHTML += `
+      <div class="${cls}" ${clickable ? `onclick="openModal('${k}')"` : ''}>
+        <div class="cell-num ${isToday ? 'today' : ''}">${day}</div>
+        <div class="cell-icons">${icons}</div>
+      </div>`;
+  }
+}
+
+// ===== MODAL =====
+let currentModalKey = null;
+let modalState = {};
+
+function openModal(k) {
+  currentModalKey = k;
+  const d = new Date(k + 'T12:00:00');
+  const days = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+  document.getElementById('modal-title').textContent = days[d.getDay()] + ', ' + d.getDate() + ' de ' + months[d.getMonth()];
+  document.getElementById('modal-date').textContent = k;
+
+  const entry = state.days[k] || {};
+  modalState = { muscu: !!entry.muscu, swim: !!entry.swim, bike: !!entry.bike, run: !!entry.run, diet: !!entry.diet };
+
+  // Set muscle label
+  const dt = getDayType(d);
+  let muscuLabel = 'Musculação';
+  if (dt.includes('A')) muscuLabel = 'Treino A — Push';
+  else if (dt.includes('B')) muscuLabel = 'Treino B — Pull';
+  else if (dt.includes('C')) muscuLabel = 'Treino C — Legs';
+  document.getElementById('clabel-muscu').textContent = muscuLabel;
+
+  ['muscu','swim','bike','run','diet'].forEach(f => {
+    const row = document.getElementById('chk-' + f);
+    const box = document.getElementById('cbox-' + f);
+    if (modalState[f]) { row.classList.add('checked'); box.textContent = '✓'; }
+    else { row.classList.remove('checked'); box.textContent = ''; }
+  });
+
+  document.getElementById('modal-note').value = entry.note || '';
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+    currentModalKey = null;
+  }
+}
+
+function toggleCheck(field) {
+  modalState[field] = !modalState[field];
+  const row = document.getElementById('chk-' + field);
+  const box = document.getElementById('cbox-' + field);
+  row.classList.toggle('checked', modalState[field]);
+  box.textContent = modalState[field] ? '✓' : '';
+}
+
+function saveDay() {
+  if (!currentModalKey) return;
+  state.days[currentModalKey] = {
+    ...modalState,
+    note: document.getElementById('modal-note').value
+  };
+  saveState();
+  document.getElementById('modal-overlay').classList.remove('open');
+  renderDashboard();
+  if (document.getElementById('page-calendario').classList.contains('active')) renderCalendar();
+  toast('✅ Dia salvo!');
+}
+
+// ===== TREINOS =====
+function showTreino(id, el) {
+  document.querySelectorAll('.treino-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.t-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('treino-' + id).classList.add('active');
+  el.classList.add('active');
+}
+
+// ===== ALIMENTAÇÃO =====
+function loadMeals() {
+  const tk = todayKey();
+  const key = 'meals_' + tk;
+  try { state.mealsToday = JSON.parse(localStorage.getItem(key)) || []; } catch(e) { state.mealsToday = []; }
+  state.mealsToday.forEach(i => {
+    const el = document.getElementById('meal-' + i);
+    const box = document.getElementById('mbox-' + i);
+    if (el) { el.classList.add('done'); box.textContent = '✓'; el.querySelector('span:last-child').textContent = 'Feito!'; }
+  });
+}
+
+function toggleMeal(i) {
+  const tk = todayKey();
+  const key = 'meals_' + tk;
+  const el = document.getElementById('meal-' + i);
+  const box = document.getElementById('mbox-' + i);
+  const label = el.querySelector('span:last-child');
+
+  if (state.mealsToday.includes(i)) {
+    state.mealsToday = state.mealsToday.filter(x => x !== i);
+    el.classList.remove('done');
+    box.textContent = '';
+    label.textContent = 'Marcar como feito hoje';
+  } else {
+    state.mealsToday.push(i);
+    el.classList.add('done');
+    box.textContent = '✓';
+    label.textContent = 'Feito!';
+    toast('🥗 Refeição registrada!');
+  }
+  localStorage.setItem(key, JSON.stringify(state.mealsToday));
+}
+
+// ===== PROGRESS =====
+function saveMetric(field) {
+  const val = parseFloat(document.getElementById('m-' + field).value);
+  if (isNaN(val)) return;
+  const k = todayKey();
+  if (!state.metrics[k]) state.metrics[k] = {};
+  state.metrics[k][field] = val;
+  saveState();
+  renderCharts();
+  updateDelta(field, val);
+  toast('📊 Medida salva!');
+}
+
+function updateDelta(field, val) {
+  const keys = Object.keys(state.metrics).sort();
+  const prev = keys.filter(k => state.metrics[k][field] !== undefined).slice(-2, -1)[0];
+  if (!prev) return;
+  const prevVal = state.metrics[prev][field];
+  const diff = (val - prevVal).toFixed(1);
+  const el = document.getElementById('d-' + field);
+  if (!el) return;
+  el.style.display = 'inline-block';
+
+  const shouldGoDown = ['peso','abdominal','gordura'].includes(field);
+  const isGood = shouldGoDown ? diff < 0 : diff > 0;
+  el.className = 'metric-delta ' + (isGood ? 'delta-down' : 'delta-up');
+  el.textContent = (diff > 0 ? '+' : '') + diff;
+}
+
+function renderCharts() {
+  const keys = Object.keys(state.metrics).sort();
+  renderLineChart('peso-chart', keys, 'peso', '#4caf7d');
+  renderLineChart('abd-chart', keys, 'abdominal', '#e8a838');
+}
+
+function renderLineChart(svgId, keys, field, color) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const data = keys.filter(k => state.metrics[k][field] !== undefined).map(k => ({ k, v: state.metrics[k][field] }));
+
+  if (data.length < 2) {
+    svg.innerHTML = `<text x="350" y="65" text-anchor="middle" fill="#6b756b" font-family="DM Mono" font-size="12">Registre pelo menos 2 medições para ver o gráfico</text>`;
+    return;
+  }
+
+  const W = 700, H = 130, pad = 40;
+  const vals = data.map(d => d.v);
+  const minV = Math.min(...vals) - 1, maxV = Math.max(...vals) + 1;
+  const xStep = (W - pad * 2) / (data.length - 1);
+
+  const pts = data.map((d, i) => {
+    const x = pad + i * xStep;
+    const y = H - pad - ((d.v - minV) / (maxV - minV)) * (H - pad * 2);
+    return { x, y, v: d.v, k: d.k };
+  });
+
+  const path = pts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+  const area = `M ${pts[0].x} ${H - pad} ` + pts.map(p => `L ${p.x} ${p.y}`).join(' ') + ` L ${pts[pts.length-1].x} ${H - pad} Z`;
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="grad-${field}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${color}" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="${area}" fill="url(#grad-${field})"/>
+    <path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${pts.map(p => `
+      <circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}"/>
+      <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#9da89d" font-family="DM Mono" font-size="10">${p.v}</text>
+    `).join('')}
+    <line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  `;
+}
+
+// ===== INIT =====
+loadState();
+initCalendar();
+renderDashboard();
+loadMeals();
+renderCharts();
+
+// Load saved metric values into inputs
+(function() {
+  const keys = Object.keys(state.metrics).sort();
+  if (keys.length === 0) return;
+  const last = keys[keys.length - 1];
+  const entry = state.metrics[last];
+  ['peso','abdominal','biceps','ombro','gordura','antebraco'].forEach(f => {
+    if (entry[f] !== undefined) {
+      const el = document.getElementById('m-' + f);
+      if (el) el.value = entry[f];
+      updateDelta(f, entry[f]);
+    }
+  });
+})();
+</script>
+</body>
+</html>
